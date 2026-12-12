@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10101b">
+  <title>Мяу из прошлого — Nikitty Games</title>
+  <link rel="icon" href="nikitty-mascot.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.min.css">
+  <script src="game.min.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div>
+        <div class="studio"><img src="nikitty-mascot.svg" alt="" width="27" height="27"> Nikitty Games</div>
+        <h1>Мяу из <span>прошлого</span></h1>
+      </div>
+      <div id="game-actions" class="game-actions" hidden>
+        <button id="restart-game" class="restart" type="button" title="Повторить уровень с начала"><span aria-hidden="true">↻</span> Повторить</button>
+        <button id="open-menu" class="restart" type="button">Выйти в меню</button>
+      </div>
+    </header>
+
+    <section id="main-menu" class="menu-panel" aria-labelledby="menu-heading">
+      <div class="menu-art" aria-hidden="true">
+        <video id="menu-video" class="menu-video" src="nikitty-cinematic-final.webm" preload="metadata" loop muted playsinline></video>
+        <div class="menu-lab">
+          <div class="menu-windows"></div>
+          <div class="menu-floor"></div>
+          <span class="menu-crate menu-crate-first"></span>
+          <span class="menu-crate menu-crate-second"></span>
+          <span class="menu-crate menu-crate-third"></span>
+          <div class="menu-runner"><img src="nikitty-mascot.svg" alt="" width="54" height="54"></div>
+        </div>
+      </div>
+      <div class="menu-content">
+        <h2 id="menu-heading">Лаборатория Никитти</h2>
+        <p id="progress-label" class="menu-note" aria-live="polite">Загрузка сохранения…</p>
+        <button id="resume-game" class="primary menu-button" type="button" aria-describedby="resume-level" disabled>Продолжить</button>
+        <p id="resume-level" class="resume-level"></p>
+        <button id="show-levels" class="restart menu-button" type="button" disabled>Выбор уровня</button>
+        <button id="show-settings" class="restart menu-button" type="button">Настройки звука</button>
+        <button id="restart" class="restart menu-button" type="button" hidden>Начать уровень заново</button>
+        <p id="save-status" class="menu-note" aria-live="polite" hidden></p>
+      </div>
+    </section>
+
+    <section id="level-menu" class="menu-panel menu-page" aria-labelledby="levels-heading" hidden>
+      <div class="menu-heading"><h2 id="levels-heading">Выбор уровня</h2><button class="restart" data-back-menu type="button">Назад</button></div>
+      <p class="menu-note">Следующая комната откроется, когда поймаешь рыбку в предыдущей.</p>
+      <ol id="level-list" class="level-list"></ol>
+    </section>
+
+    <section id="sound-menu" class="menu-panel menu-page" aria-labelledby="sound-heading" hidden>
+      <div class="menu-heading"><h2 id="sound-heading">Настройки звука</h2><button class="restart" data-back-menu type="button">Назад</button></div>
+      <div class="sound-setting volume-setting"><label for="master-volume">Общая громкость</label><output id="master-value" for="master-volume">50%</output><input id="master-volume" type="range" min="0" max="100" value="50"></div>
+      <div class="sound-setting volume-setting has-toggle"><label for="music-volume">Музыка</label><output id="music-value" for="music-volume">50%</output><input id="music-volume" type="range" min="0" max="100" value="50"><label class="sound-toggle"><input id="music-setting" type="checkbox" aria-label="Включить музыку" checked> Вкл.</label></div>
+      <div class="sound-setting volume-setting has-toggle"><label for="effects-volume">Звуковые эффекты</label><output id="effects-value" for="effects-volume">50%</output><input id="effects-volume" type="range" min="0" max="100" value="50"><label class="sound-toggle"><input id="effects-setting" type="checkbox" aria-label="Включить звуковые эффекты" checked> Вкл.</label></div>
+    </section>
+
+    <section id="game-panel" class="game" aria-label="Игровая комната" hidden>
+      <div class="hud">
+        <div class="round"><span id="round-number">01</span><div><span class="round-label">Раунд 1 / 2</span><strong id="phase">Запись</strong></div></div>
+        <div id="current-level" class="current-level"></div>
+        <div class="clock" aria-label="Таймер раунда">
+          <div class="meter" aria-hidden="true"><div id="meter-fill"></div></div>
+          <span id="time" aria-hidden="true">11.0</span><span class="unit" aria-hidden="true">с</span>
+        </div>
+      </div>
+
+      <div id="room-stage" class="stage">
+        <canvas id="room" width="960" height="480" tabindex="-1" aria-label="Лаборатория. Никитти слева, кнопка перед шлюзом, рыбка справа.">Для игры нужен браузер с поддержкой Canvas.</canvas>
+        <div id="end-screen" class="end-screen" hidden>
+          <div class="result">
+            <img src="nikitty-mascot.svg" alt="" width="72" height="72">
+            <h2 id="end-title"></h2>
+            <p id="end-detail"></p>
+            <div class="result-actions">
+              <button id="continue" class="primary" type="button"></button>
+              <button id="restart-result" class="restart" type="button" title="Повторить уровень с начала"><span aria-hidden="true">↻</span> Повторить</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="objective">
+        <span class="status-light" aria-hidden="true"></span><p id="objective" role="status" aria-live="polite">Встань на светящуюся кнопку, чтобы закончить запись.</p>
+        <button id="finish-recording" class="finish-recording" type="button" title="Завершить запись (Enter)">Готово →</button>
+        <button id="mobile-jump" class="mobile-jump" data-control="jump" type="button" aria-label="Прыжок">↑ Прыжок</button>
+      </div>
+    </section>
+
+    <div id="game-controls" class="controls" hidden>
+      <div class="keys" aria-label="Управление с клавиатуры">
+        <span><kbd>←</kbd> <kbd>→</kbd> движение</span>
+        <span><kbd>Пробел</kbd> прыжок</span>
+        <span><kbd>Esc</kbd> меню</span>
+      </div>
+      <div class="touch" aria-label="Сенсорное управление">
+        <div><button data-control="left" type="button" aria-label="Влево">←</button><button data-control="right" type="button" aria-label="Вправо">→</button></div>
+        <button id="mobile-finish" class="finish-recording" type="button">Готово →</button>
+      </div>
+    </div>
+  </main>
+  <dialog id="mechanic-help" aria-labelledby="mechanic-title" aria-describedby="mechanic-detail">
+    <h2 id="mechanic-title"></h2>
+    <p id="mechanic-detail"></p>
+    <button id="mechanic-start" class="primary" type="button" autofocus>Играть</button>
+  </dialog>
+</body>
+</html>

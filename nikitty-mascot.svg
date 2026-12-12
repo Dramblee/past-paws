@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="title" shape-rendering="crispEdges">
+  <title id="title">Nikitty Games — пиксельный кот</title>
+
+  <g id="silhouette">
+    <path fill="#d5c9fa" d="M8 6h6v2h3v2h3v3h8v-3h3V8h3V6h6v4h2v13h2v11h-2v4h-3v3h-5v2H14v-2H9v-3H6v-4H4V23h2V10h2Z"/>
+    <path fill="#171427" d="M10 8h4v2h3v2h3v3h8v-3h3v-2h3V8h4v4h2v13h2v8h-2v4h-3v2h-5v2H16v-2h-5v-2H8v-4H6v-8h2V12h2Z"/>
+    <path fill="#373052" d="M11 11h3v2h3v2h3v2h8v-2h3v-2h3v-2h3v14h3v7h-2v3h-3v2h-4v2H17v-2h-4v-2h-3v-3H8v-7h3Z"/>
+    <path fill="#51456e" d="M11 23h3v-3h4v-2h12v2h4v3h3v3h-4v-2H15v2h-4Z"/>
+    <path fill="#29233f" d="M8 29h3v3h4v3h4v2h10v-2h4v-3h4v-3h3v3h-2v3h-3v2h-4v2H17v-2h-4v-2h-3v-3H8Z"/>
+  </g>
+
+  <g id="ears">
+    <path fill="#b784bf" d="M12 14h2v2h2v2h-2v2h-2Zm22 0h2v6h-2v-2h-2v-2h2Z"/>
+    <path fill="#dca7d2" d="M12 14h2v2h-2Zm22 0h2v2h-2Z"/>
+  </g>
+
+  <g id="face">
+    <path fill="#6ff1bd" d="M23 18h2v2h2v2h-2v2h-2v-2h-2v-2h2Z"/>
+    <path fill="#c3ffe3" d="M23 20h2v2h-2Z"/>
+
+    <path fill="#171427" d="M11 25h10v7H11Zm16 0h10v7H27Z"/>
+    <path fill="#6ff1bd" d="M12 26h8v2h-1v3h-5v-1h-2Zm16 0h8v4h-2v1h-5v-3h-1Z"/>
+    <path fill="#c3ffe3" d="M13 26h3v2h-3Zm16 0h3v2h-3Z"/>
+    <path fill="#171427" d="M17 27h2v3h-2Zm15 0h2v3h-2Z"/>
+
+    <path fill="#f2a799" d="M22 30h4v1h-1v1h-2v-1h-1Z"/>
+    <path fill="#171427" d="M23 32h2v2h4v-1h2v2h-2v1h-5v-1h-3v-1h2Z"/>
+    <path fill="#ffe1bb" d="M28 34h1v2h-1Z"/>
+    <path fill="#b784bf" d="M11 32h3v1h-3Zm23 0h3v1h-3Z"/>
+  </g>
+</svg>
