@@ -52,3 +52,37 @@ window.logVkAdCall = async (method, params, timeoutMs, withTimeout) => {
     throw error;
   }
 };
+
+const compare = document.createElement("button");
+compare.type = "button";
+compare.textContent = "Сравнить доступность";
+panel.insertBefore(compare, output);
+compare.addEventListener("click", async () => {
+  compare.disabled = true;
+  try {
+    if (!window.vkBridge?.send) {
+      log("VK Bridge недоступен. Открой игру внутри VK.");
+      return;
+    }
+    const compareTimeout = (request, ms) => new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error("SDK timeout")), ms);
+      request.then(
+        response => { clearTimeout(timer); resolve(response); },
+        error => { clearTimeout(timer); reject(error); }
+      );
+    });
+    const check = async params => {
+      try {
+        const response = await window.logVkAdCall("VKWebAppCheckNativeAds", params, 1500, compareTimeout);
+        return String(response?.result);
+      } catch {
+        return "ошибка или тайм-аут";
+      }
+    };
+    const disabled = await check({ ad_format: "reward", use_waterfall: false });
+    const defaultMode = await check({ ad_format: "reward" });
+    log("Сравнение: use_waterfall: false — " + disabled + "; без параметра — " + defaultMode + ".");
+  } finally {
+    compare.disabled = false;
+  }
+});
